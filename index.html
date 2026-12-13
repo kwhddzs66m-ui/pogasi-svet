@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#10182b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Погаси свет">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Погаси свет</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at top,#253c63,#10182b 60%,#080d18);color:#f3f7ff;font-family:Arial,sans-serif;display:flex;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
+main{width:min(100%,480px);text-align:center}.eyebrow{font-size:12px;letter-spacing:3px;color:#8daee0;font-weight:bold;margin-top:8px}h1{font-size:clamp(30px,8vw,42px);margin:8px 0}.desc{color:#bdcbe0;font-size:14px;line-height:1.45;margin:0 auto 15px;max-width:360px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.pill{border:1px solid #ffffff24;background:#ffffff10;color:#eaf3ff;border-radius:20px;padding:8px 12px;font-size:12px}
+.stats{display:flex;gap:10px;justify-content:center;margin:14px 0}.stat{background:#ffffff12;border:1px solid #ffffff20;border-radius:13px;padding:9px 18px;min-width:105px;color:#aebfd8;font-size:12px}.stat b{display:block;color:white;font-size:22px;margin-top:4px}
+.card{background:#111d31;border:1px solid #304463;border-radius:20px;padding:15px;box-shadow:0 18px 40px #0005}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-width:350px;margin:auto}
+.cell{aspect-ratio:1;border:1px solid #455b7a;border-radius:13px;background:linear-gradient(145deg,#293b56,#1b2b43);box-shadow:inset 0 2px 3px #ffffff12;cursor:pointer;touch-action:manipulation}
+.cell.on{background:linear-gradient(145deg,#ffe58b,#ffae38);border-color:#fff0a8;box-shadow:0 0 18px #ffbd4b88,inset 0 2px 3px #fff9}
+.cell:active{transform:scale(.94)}
+.message{min-height:42px;padding:12px 4px 0;color:#d4e4ff;font-size:14px;line-height:1.4}
+.controls{display:flex;gap:9px;margin-top:13px}.controls button,.mainbtn{flex:1;border:0;border-radius:12px;padding:13px 8px;font-weight:bold;font-size:14px;cursor:pointer}
+.primary{background:#ffcf69;color:#18243a}.secondary{background:#263b59;color:#edf4ff;border:1px solid #405a7c!important}
+.how{margin-top:13px;text-align:left;background:#ffffff0b;border-radius:14px;padding:13px;color:#bac9df;font-size:13px;line-height:1.5}.how b{color:#fff}
+.win{color:#ffe18a;font-weight:bold}.hidden{display:none!important}
+#menu{padding-top:7vh}#menu .logo{width:116px;height:116px;border-radius:28px;box-shadow:0 0 35px #367bff55;object-fit:cover;margin:12px auto}
+.menuButtons{display:grid;gap:11px;margin:25px auto;max-width:330px}.menuButtons button{padding:16px;border-radius:15px;font-size:17px;font-weight:bold;border:1px solid #466a9c;background:linear-gradient(135deg,#203b63,#14243e);color:white}
+.menuButtons .play{background:linear-gradient(135deg,#ffe07c,#ffad27);color:#18243a;border:0;font-size:20px}
+.note{font-size:12px;color:#94a9c8;line-height:1.5;margin:12px auto;max-width:330px}
+@media(max-width:370px){.board{gap:6px}.cell{border-radius:10px}.card{padding:10px}}
+</style></head>
+<body><main>
+<section id="menu">
+ <div class="eyebrow">ЛОГИКА • ВНИМАНИЕ • СТРАТЕГИЯ</div>
+ <img class="logo" src="icons/icon-512.png" alt="Иконка игры">
+ <h1>ПОГАСИ СВЕТ</h1>
+ <p class="desc">Зажги мозг — погаси все клетки!</p>
+ <div class="menuButtons">
+  <button class="play" id="play">▶ Играть</button>
+  <button id="musicMenu">♫ Музыка: включена</button>
+ </div>
+ <p class="note">Нажми «Играть», чтобы начать. Музыка запускается после первого касания — так устроен Safari на iPhone.</p>
+</section>
+<section id="game" class="hidden">
+ <div class="topbar"><button class="pill" id="back">← Меню</button><button class="pill" id="musicGame">♫ Музыка: вкл.</button></div>
+ <div class="eyebrow">ЛОГИКА • ВНИМАНИЕ • СТРАТЕГИЯ</div><h1>ПОГАСИ СВЕТ</h1>
+ <p class="desc">Нажми на клетку — она и её соседи поменяют состояние. Погаси их все!</p>
+ <div class="stats"><div class="stat">УРОВЕНЬ<b id="level">1</b></div><div class="stat">ХОДЫ<b id="moves">0</b></div></div>
+ <section class="card"><div class="board" id="board"></div><div class="message" id="message" aria-live="polite">Погаси все светящиеся клетки!</div></section>
+ <div class="controls"><button class="primary" id="next">Следующий уровень</button><button class="secondary" id="restart">Заново</button></div>
+ <div class="how"><b>Правила:</b> при нажатии меняется выбранная клетка и соседи сверху, снизу, слева и справа. Нужно погасить все клетки. Каждый новый уровень сложнее.</div>
+</section>
+</main>
+<script>
+(()=>{
+ const N=5,boardEl=document.getElementById('board'),levelEl=document.getElementById('level'),movesEl=document.getElementById('moves'),msg=document.getElementById('message');
+ let board=[],level=1,moves=0,solved=false,startBoard=[],musicOn=true,audioCtx=null,master=null,musicTimer=null,step=0;
+ function affected(i){let r=Math.floor(i/N),c=i%N,a=[i];if(r>0)a.push(i-N);if(r<N-1)a.push(i+N);if(c>0)a.push(i-1);if(c<N-1)a.push(i+1);return a}
+ function flip(i){affected(i).forEach(j=>board[j]=!board[j])}
+ function render(){boardEl.innerHTML='';board.forEach((v,i)=>{let b=document.createElement('button');b.className='cell'+(v?' on':'');b.setAttribute('aria-label',`Клетка ${i+1}, ${v?'горит':'погашена'}`);b.addEventListener('click',()=>tap(i));boardEl.appendChild(b)});movesEl.textContent=moves;levelEl.textContent=level}
+ function newLevel(){solved=false;moves=0;board=Array(25).fill(false);let count=Math.min(5+level*2,22);for(let k=0;k<count;k++)flip(Math.floor(Math.random()*25));if(board.every(x=>!x))flip(Math.floor(Math.random()*25));startBoard=board.slice();msg.textContent='Найди комбинацию нажатий, которая погасит все клетки.';msg.className='message';render()}
+ function tap(i){if(solved)return;flip(i);moves++;render();if(board.every(x=>!x)){solved=true;msg.innerHTML='<span class="win">✨ Уровень пройден!</span> Ты справился за '+moves+' ходов. Открывай следующий!'}else msg.textContent='Хорошо! Продолжай искать решение.'}
+ function startMusic(){
+  if(!musicOn)return;
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+   if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.045;master.connect(audioCtx.destination)}
+   if(audioCtx.state==='suspended')audioCtx.resume();
+   if(musicTimer)return;
+   const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,523.25,440,392,329.63,293.66];
+   musicTimer=setInterval(()=>{if(!musicOn||!audioCtx)return;let t=audioCtx.currentTime,f=notes[step++%notes.length];let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.23,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.75);o.connect(g);g.connect(master);o.start(t);o.stop(t+.8);},520);
+  }catch(e){}
+ }
+ function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
+ function updateMusicButtons(){let s=musicOn?'♫ Музыка: включена':'♫ Музыка: выключена';document.getElementById('musicMenu').textContent=s;document.getElementById('musicGame').textContent=musicOn?'♫ Музыка: вкл.':'♫ Музыка: выкл.';if(musicOn)startMusic();else stopMusic()}
+ function toggleMusic(){musicOn=!musicOn;updateMusicButtons()}
+ document.getElementById('play').addEventListener('click',()=>{document.getElementById('menu').classList.add('hidden');document.getElementById('game').classList.remove('hidden');startMusic()});
+ document.getElementById('musicMenu').addEventListener('click',toggleMusic);document.getElementById('musicGame').addEventListener('click',toggleMusic);
+ document.getElementById('back').addEventListener('click',()=>{document.getElementById('game').classList.add('hidden');document.getElementById('menu').classList.remove('hidden')});
+ document.getElementById('next').addEventListener('click',()=>{if(!solved){msg.textContent='Сначала погаси все клетки, чтобы открыть следующий уровень.';return}level++;newLevel()});
+ document.getElementById('restart').addEventListener('click',()=>{board=startBoard.slice();moves=0;solved=false;msg.textContent='Уровень начат заново. Попробуй другую комбинацию!';msg.className='message';render()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic();else if(musicOn)startMusic()});
+ newLevel();updateMusicButtons();
+})();
+</script></body></html>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
